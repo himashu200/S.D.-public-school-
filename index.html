@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.D. Public School</title>
+  <!-- Font Awesome for icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: #f8faff;
+      color: #1e2b3c;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header */
+    .header {
+      background: linear-gradient(145deg, #0b2a4a, #1a3f64);
+      color: white;
+      padding: 20px 0;
+      box-shadow: 0 6px 18px rgba(0, 20, 40, 0.25);
+    }
+
+    .header-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .school-name {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .school-name i {
+      font-size: 2.8rem;
+      color: #f7d44a;
+    }
+
+    .school-name h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .school-name span {
+      font-weight: 300;
+      font-size: 0.95rem;
+      opacity: 0.9;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-top: 8px;
+    }
+
+    .nav-links a {
+      color: #eef6ff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.05rem;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.25s;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #f7d44a;
+      color: #ffe484;
+    }
+
+    /* main sections */
+    .page-section {
+      background: white;
+      border-radius: 28px;
+      padding: 32px 36px;
+      margin: 32px 0;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+      transition: 0.2s;
+    }
+
+    .page-section h2 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #0b2a4a;
+      border-left: 8px solid #f7d44a;
+      padding-left: 20px;
+      margin-bottom: 28px;
+    }
+
+    .page-section h3 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #1a3f64;
+      margin: 24px 0 12px 0;
+    }
+
+    .page-section p, .page-section li {
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: #1e2b3c;
+    }
+
+    .grid-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 28px;
+      margin-top: 18px;
+    }
+
+    .detail-card {
+      background: #f2f7fe;
+      padding: 20px 22px;
+      border-radius: 24px;
+      transition: 0.2s;
+      border: 1px solid #e6edf8;
+    }
+
+    .detail-card i {
+      font-size: 2.2rem;
+      color: #1a3f64;
+      margin-bottom: 8px;
+    }
+
+    .detail-card strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+      color: #0b2a4a;
+    }
+
+    .detail-card .value {
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .contact-block {
+      background: #eef5fe;
+      padding: 20px 24px;
+      border-radius: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 6px;
+    }
+
+    .contact-block a {
+      color: #0b2a4a;
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    .contact-block a:hover {
+      color: #1a3f64;
+      text-decoration: underline;
+    }
+
+    .privacy-terms {
+      background: #f8fafe;
+      border-radius: 24px;
+      padding: 8px 24px 24px;
+      margin-top: 18px;
+      border: 1px solid #dde7f0;
+    }
+
+    .privacy-terms ul {
+      padding-left: 28px;
+      margin: 12px 0;
+    }
+
+    .privacy-terms li {
+      margin-bottom: 8px;
+    }
+
+    .footer {
+      background: #0b1f30;
+      color: #cbd9e8;
+      padding: 28px 0 22px;
+      margin-top: auto;
+      text-align: center;
+      border-top: 3px solid #f7d44a;
+    }
+
+    .footer .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: #d6e4f5;
+      text-decoration: none;
+      font-weight: 400;
+      transition: 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #f7d44a;
+    }
+
+    .footer .copyright {
+      font-size: 0.98rem;
+      letter-spacing: 0.3px;
+      margin-top: 6px;
+      border-top: 1px solid #2e4a66;
+      padding-top: 16px;
+      width: 100%;
+    }
+
+    .footer .copyright i {
+      color: #f7d44a;
+      margin: 0 4px;
+    }
+
+    /* utility */
+    .badge {
+      background: #1a3f64;
+      color: white;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 40px;
+      display: inline-block;
+      margin-left: 10px;
+    }
+
+    .separator {
+      height: 2px;
+      background: linear-gradient(90deg, #f7d44a, transparent);
+      margin: 20px 0 22px;
+    }
+
+    @media (max-width: 680px) {
+      .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .school-name h1 {
+        font-size: 1.7rem;
+      }
+
+      .page-section {
+        padding: 22px 18px;
+      }
+
+      .contact-block {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+
+    /* hidden sections (page simulation) */
+    .page {
+      display: block;
+    }
+
+    .page-hidden {
+      display: none;
+    }
+
+    /* simple tab behaviour via :target */
+    .page:target {
+      display: block;
+    }
+
+    .page:target ~ .page:not(:target) {
+      display: none;
+    }
+
+    /* default show home, but we handle with js fallback */
+    #home {
+      display: block;
+    }
+
+    /* for privacy & terms */
+    .legal-card {
+      background: #f5faff;
+      border-radius: 24px;
+      padding: 16px 28px 28px;
+      margin-top: 18px;
+      border: 1px solid #dde7f0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-content">
+      <div class="school-name">
+        <i class="fas fa-graduation-cap"></i>
+        <div>
+          <h1>S.D. Public School</h1>
+          <span><i class="fas fa-flag"></i> Education · Prayagraj</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#home"><i class="fas fa-home"></i> Home</a>
+        <a href="#privacy"><i class="fas fa-shield-alt"></i> Privacy</a>
+        <a href="#terms"><i class="fas fa-file-contract"></i> Terms</a>
+        <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========== HOME PAGE ========== -->
+    <section id="home" class="page-section page">
+      <h2><i class="fas fa-school" style="color:#f7d44a; margin-right: 14px;"></i> Welcome to S.D. Public School</h2>
+      
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between;">
+        <div style="flex: 2; min-width: 260px;">
+          <p style="font-size: 1.2rem; font-weight: 400; margin-top: 4px;">
+            <i class="fas fa-quote-left" style="color: #1a3f64; opacity: 0.5;"></i> 
+            Empowering young minds with quality education and values.
+          </p>
+          <div style="margin: 24px 0 18px;">
+            <span class="badge"><i class="fas fa-calendar-alt"></i> Est. 1998</span>
+            <span class="badge" style="background:#f7d44a; color:#0b2a4a;"><i class="fas fa-award"></i> CBSE Affiliated</span>
+          </div>
+          <p><i class="fas fa-map-pin" style="color:#1a3f64; width: 24px;"></i> <strong>Address:</strong> Ramnagar, Meja, Prayagraj, Uttar Pradesh, India 212305</p>
+          <p><i class="fas fa-phone-alt" style="color:#1a3f64; width: 24px;"></i> <strong>Phone:</strong> <a href="tel:+918127463579" style="color:#0b2a4a; text-decoration: none;">8127463579</a></p>
+          <p><i class="fas fa-envelope" style="color:#1a3f64; width: 24px;"></i> <strong>Email:</strong> <a href="mailto:pankajyadav.sdps@gmail.com" style="color:#0b2a4a; text-decoration: none;">pankajyadav.sdps@gmail.com</a></p>
+        </div>
+        <div style="flex: 1; min-width: 180px; background: #e7f0fa; border-radius: 40px; padding: 24px 20px; text-align: center;">
+          <i class="fas fa-chalkboard-teacher" style="font-size: 3.4rem; color: #0b2a4a;"></i>
+          <h3 style="margin: 8px 0 4px;">About Us</h3>
+          <p style="font-size: 1rem;">Education school committed to holistic development, academic excellence, and community values.</p>
+        </div>
+      </div>
+
+      <div class="separator"></div>
+
+      <!-- quick details grid -->
+      <div class="grid-details">
+        <div class="detail-card"><i class="fas fa-bullseye"></i><strong>Nature</strong><span class="value">Education</span></div>
+        <div class="detail-card"><i class="fas fa-phone"></i><strong>Contact</strong><span class="value">8127463579</span></div>
+        <div class="detail-card"><i class="fas fa-map-marker-alt"></i><strong>Location</strong><span class="value">Ramnagar, Meja, Prayagraj</span></div>
+        <div class="detail-card"><i class="fas fa-envelope-open-text"></i><strong>Email</strong><span class="value">pankajyadav.sdps@gmail.com</span></div>
+      </div>
+
+      <!-- copyright note in home (visible) -->
+      <div style="margin-top: 28px; text-align: right; font-size: 0.9rem; color: #3f556a; border-top: 1px solid #dde7f0; padding-top: 18px;">
+        <i class="far fa-copyright"></i> S.D. Public School. All rights reserved.
+      </div>
+    </section>
+
+    <!-- ========== PRIVACY POLICY ========== -->
+    <section id="privacy" class="page-section page page-hidden">
+      <h2><i class="fas fa-shield-alt" style="color:#1a3f64; margin-right: 14px;"></i> Privacy Policy</h2>
+      <div class="legal-card">
+        <p><strong>Effective date:</strong> 1 January 2026</p>
+        <p>S.D. Public School ("we", "our", "us") respects your privacy. This Privacy Policy explains how we collect, use, and protect personal information when you visit our website or interact with us.</p>
+        <h3>Information We Collect</h3>
+        <ul>
+          <li><strong>Personal Data:</strong> Name, email address, phone number, and any information you provide via forms.</li>
+          <li><strong>Usage Data:</strong> IP address, browser type, pages visited, and time spent on our site.</li>
+        </ul>
+        <h3>How We Use Information</h3>
+        <ul>
+          <li>To provide and maintain our educational services.</li>
+          <li>To communicate with you regarding admissions, events, and updates.</li>
+          <li>To improve our website and user experience.</li>
+        </ul>
+        <h3>Data Security</h3>
+        <p>We implement appropriate security measures to protect your data. However, no method of transmission over the internet is 100% secure.</p>
+        <h3>Contact Us</h3>
+        <p>If you have any questions about this Privacy Policy, please contact us at <a href="mailto:pankajyadav.sdps@gmail.com">pankajyadav.sdps@gmail.com</a> or call 8127463579.</p>
+        <p style="margin-top: 18px; font-style: italic;"><i class="far fa-copyright"></i> S.D. Public School. All rights reserved.</p>
+      </div>
+    </section>
+
+    <!-- ========== TERMS & CONDITIONS ========== -->
+    <section id="terms" class="page-section page page-hidden">
+      <h2><i class="fas fa-file-contract" style="color:#1a3f64; margin-right: 14px;"></i> Terms and Conditions</h2>
+      <div class="legal-card">
+        <p><strong>Last updated:</strong> 25 July 2026</p>
+        <p>Welcome to the S.D. Public School website. By using this website, you agree to the following terms:</p>
+        <h3>1. Acceptance of Terms</h3>
+        <p>By accessing this website, you accept and agree to be bound by these Terms and Conditions. If you do not agree, please do not use our site.</p>
+        <h3>2. Use of Content</h3>
+        <p>All content provided on this website is for informational purposes only. You may not reproduce, distribute, or exploit any material without prior written consent.</p>
+        <h3>3. User Obligations</h3>
+        <ul>
+          <li>You agree to use the site only for lawful purposes.</li>
+          <li>You shall not disrupt or interfere with the security or functionality of the site.</li>
+        </ul>
+        <h3>4. Intellectual Property</h3>
+        <p>All trademarks, logos, and content are the property of S.D. Public School. Unauthorized use is prohibited.</p>
+        <h3>5. Limitation of Liability</h3>
+        <p>S.D. Public School is not liable for any direct, indirect, or consequential damages arising from the use of this website.</p>
+        <h3>6. Changes to Terms</h3>
+        <p>We reserve the right to update these Terms at any time. Continued use constitutes acceptance of the updated terms.</p>
+        <p style="margin-top: 18px;"><i class="far fa-copyright"></i> S.D. Public School. All rights reserved.</p>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT PAGE ========== -->
+    <section id="contact" class="page-section page page-hidden">
+      <h2><i class="fas fa-address-card" style="color:#1a3f64; margin-right: 14px;"></i> Contact Us</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 30px;">
+        <div style="flex: 2; min-width: 260px;">
+          <div class="contact-block">
+            <span><i class="fas fa-phone-alt" style="width: 28px;"></i> <strong>Mobile:</strong> <a href="tel:+918127463579">8127463579</a></span>
+            <span><i class="fas fa-envelope" style="width: 28px;"></i> <a href="mailto:pankajyadav.sdps@gmail.com">pankajyadav.sdps@gmail.com</a></span>
+          </div>
+          <div style="background: #e7f0fa; border-radius: 30px; padding: 22px 28px; margin-top: 18px;">
+            <h3><i class="fas fa-map-pin"></i> Address</h3>
+            <p style="font-size: 1.15rem; line-height: 1.8;">Ramnagar, Meja<br />Prayagraj, Uttar Pradesh, India<br /><strong>PIN:</strong> 212305</p>
+          </div>
+          <div style="margin-top: 22px; background: #f2f7fe; border-radius: 30px; padding: 16px 24px;">
+            <p><i class="fas fa-school"></i> <strong>Nature of Business:</strong> Education</p>
+            <p><i class="fas fa-building"></i> <strong>Company:</strong> S.D. Public School</p>
+          </div>
+        </div>
+        <div style="flex: 1.2; min-width: 200px; background: #f5faff; border-radius: 40px; padding: 24px 20px; border: 1px solid #dde7f0;">
+          <i class="fas fa-clock" style="font-size: 2.2rem; color: #1a3f64;"></i>
+          <h3 style="margin: 6px 0 8px;">Office Hours</h3>
+          <p><strong>Mon–Fri:</strong> 8:00 AM – 4:00 PM</p>
+          <p><strong>Saturday:</strong> 8:00 AM – 1:00 PM</p>
+          <p><strong>Sunday:</strong> Closed</p>
+          <p style="margin-top: 18px; border-top: 1px solid #cddef5; padding-top: 16px;">
+            <i class="fas fa-hands-helping"></i> We’d love to hear from you.
+          </p>
+        </div>
+      </div>
+      <!-- copyright inside contact -->
+      <div style="margin-top: 32px; text-align: center; font-size: 0.95rem; color: #3f556a; border-top: 1px solid #dde7f0; padding-top: 18px;">
+        <i class="far fa-copyright"></i> S.D. Public School. All rights reserved.
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="#home"><i class="fas fa-home"></i> Home</a>
+        <a href="#privacy"><i class="fas fa-shield-alt"></i> Privacy</a>
+        <a href="#terms"><i class="fas fa-file-contract"></i> Terms</a>
+        <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+      </div>
+      <div class="copyright">
+        <i class="far fa-copyright"></i> 2026 S.D. Public School. All rights reserved.
+        <span style="display: inline-block; margin-left: 12px; font-size: 0.85rem; opacity: 0.8;">
+          <i class="fas fa-phone"></i> 8127463579
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- small script to handle active page (optional) -->
+  <script>
+    (function() {
+      // show home by default if no hash
+      if (!window.location.hash) {
+        document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+        document.getElementById('home').style.display = 'block';
+      }
+      // when clicking nav, show corresponding page
+      const links = document.querySelectorAll('.nav-links a');
+      links.forEach(link => {
+        link.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href').substring(1);
+          document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+          const target = document.getElementById(targetId);
+          if (target) target.style.display = 'block';
+        });
+      });
+
+      // if hash on load, show that page
+      window.addEventListener('load', function() {
+        const hash = window.location.hash.substring(1);
+        if (hash) {
+          document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+          const target = document.getElementById(hash);
+          if (target) target.style.display = 'block';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
